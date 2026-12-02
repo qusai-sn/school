@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<!--
+  المشروع النهائي - صفحة الطالبة: لمار
+  الموضوع: الهرم الغذائي والغذاء الصحي (مستوحى من كتب العلوم الأردنية)
+  هذه الصفحة مختلفة تمامًا عن صفحة ميار: ألوان دافئة، هرم تفاعلي، وتصميم عمودي.
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <title>الهرم الغذائي الصحي | صفحة لمار</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- يمنع خطأ يوتيوب 153 عند تضمين الفيديو -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* خلفية كريمية مائلة للأخضر — لون مختلف عن صفحة ميار */
+    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Tajawal", Tahoma, sans-serif;
+      background-color: #f4ead4;
+      background-image: radial-gradient(circle at 20% 20%, #e7f3d8 0, transparent 40%),
+                        radial-gradient(circle at 90% 80%, #fde7c7 0, transparent 35%);
+      background-attachment: fixed;
+      color: #2c2416;
+      line-height: 1.85;
+    }
+    .progress {
+      position: fixed; top: 0; right: 0; height: 7px; width: 0; z-index: 200;
+      background: linear-gradient(90deg, #c9a227, #2f5d46);
+    }
+    header {
+      background: linear-gradient(180deg, #1e3d2f 0%, #2f5d46 100%);
+      color: #f7e7b4;
+      text-align: center;
+      padding: 36px 16px 28px;
+      border-bottom: 8px solid #c9a227;
+      transition: padding .35s, filter .35s;
+    }
+    header.compact { padding: 16px 16px 12px; filter: brightness(1.05); }
+    header small { display: block; color: #d8c07a; margin-bottom: 8px; }
+    h1 { font-size: 40px; }
+
+    nav {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      background: #fff8e8; padding: 12px; border-bottom: 2px dashed #c9a227;
+      position: sticky; top: 0; z-index: 90;
+      transition: box-shadow .3s, background .3s;
+    }
+    nav.stuck {
+      box-shadow: 0 8px 18px rgba(30,61,47,.18);
+      background: rgba(255,248,232,.95);
+    }
+    nav a {
+      color: #1e3d2f; font-weight: 800; text-decoration: none;
+      padding: 6px 14px; border: 2px solid #1e3d2f; border-radius: 999px;
+      transition: transform .2s, background .2s, color .2s;
+    }
+    nav a:hover { background: #1e3d2f; color: #f7e7b4; transform: translateY(-3px); }
+
+    .page { max-width: 980px; margin: 0 auto; padding: 24px 16px 70px; }
+
+    /* أشكال هندسية: دوائر زخرفية */
+    .shapes { display: flex; justify-content: center; gap: 14px; margin: 18px 0; }
+    .shapes span {
+      width: 22px; height: 22px; display: inline-block;
+    }
+    .c { background: #2f5d46; border-radius: 50%; }
+    .t {
+      width: 0; height: 0; background: none;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-bottom: 20px solid #c9a227;
+    }
+    .sq { background: #d35400; transform: rotate(45deg); }
+
+    .intro {
+      background: #fff; border-radius: 20px; padding: 22px;
+      box-shadow: 0 10px 24px rgba(30,61,47,.12);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px) scale(.97);
+      transition: opacity .75s ease, transform .75s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal.left { transform: translateX(-70px); }
+    .reveal.right { transform: translateX(70px); }
+    .reveal.in-view { opacity: 1; transform: none; }
+
+    /* هرم بالنقر: كل طبقة صندوق شبه منحرف */
+    .pyramid { margin: 34px auto; width: min(560px, 100%); }
+    .band {
+      color: #fff; text-align: center; padding: 16px 10px; margin: 6px auto;
+      font-weight: 800; cursor: pointer; border: 0;
+      display: block; width: 100%; font-size: 18px; font-family: inherit;
+      opacity: 0; transform: translateY(-24px) scale(.8);
+      transition: transform .55s cubic-bezier(.2,1,.3,1), opacity .45s, filter .2s;
+    }
+    .pyramid.in-view .band { opacity: 1; transform: none; }
+    .pyramid.in-view .band:nth-child(2) { transition-delay: .12s; }
+    .pyramid.in-view .band:nth-child(3) { transition-delay: .24s; }
+    .pyramid.in-view .band:nth-child(4) { transition-delay: .36s; }
+    .band:hover { filter: brightness(1.12) saturate(1.15); transform: scale(1.04); }
+    .band:nth-child(1) { width: 42%; background: #8e1e1e; clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%); }
+    .band:nth-child(2) { width: 58%; background: #c0392b; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
+    .band:nth-child(3) { width: 74%; background: #27ae60; clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); }
+    .band:nth-child(4) { width: 90%; background: #d4a017; clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%); }
+
+    .panel {
+      display: none;
+      background: #fff;
+      border: 3px solid #2f5d46;
+      border-radius: 16px;
+      padding: 18px;
+      margin: 16px 0 28px;
+    }
+    .panel.show { display: block; animation: pop .45s ease; }
+    @keyframes pop {
+      from { opacity: 0; transform: scale(.92) translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    .panel img { width: 100%; border-radius: 12px; margin: 10px 0; max-height: 300px; object-fit: cover; }
+
+    .two {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0;
+    }
+    .box {
+      background: #1e3d2f; color: #f7e7b4; padding: 18px; border-radius: 16px;
+      transition: transform .3s;
+    }
+    .box:hover { transform: translateY(-6px) rotate(-.5deg); }
+    .box.alt { background: #fff8e8; color: #1e3d2f; border: 3px solid #c9a227; }
+    .box.alt:hover { transform: translateY(-6px) rotate(.5deg); }
+
+    table {
+      width: 100%; border-collapse: collapse; background: #fff; margin: 12px 0;
+    }
+    tbody tr { transition: background .25s, transform .25s; }
+    tbody tr:hover { background: #e7f3d8; transform: scale(1.01); }
+    th, td { border: 1px solid #c9a227; padding: 8px 10px; text-align: right; }
+    th { background: #2f5d46; color: #f7e7b4; }
+
+    .media { width: 100%; margin: 10px 0; }
+    iframe.media { height: 360px; border: 0; border-radius: 12px; }
+    video.media { max-height: 420px; border-radius: 12px; background: #000; }
+    .btn {
+      display: inline-block; margin: 8px 0 8px 8px;
+      background: #c9a227; color: #1e3d2f; font-weight: 800;
+      padding: 10px 16px; border-radius: 8px; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: scale(1.07); box-shadow: 0 8px 16px rgba(201,162,39,.4); }
+    footer { text-align: center; margin-top: 24px; }
+
+    @media (max-width: 700px) {
+      .two { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+    }
+
+    @keyframes drift {
+      0% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-40px) rotate(18deg); }
+      100% { transform: translateY(0) rotate(0); }
+    }
+    @keyframes wave {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes bounce-sq {
+      0%, 100% { transform: rotate(45deg) scale(1); }
+      50% { transform: rotate(45deg) scale(1.25); }
+    }
+    @keyframes gold-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201,162,39,.5); }
+      50% { box-shadow: 0 0 0 10px rgba(201,162,39,0); }
+    }
+    @keyframes row-in {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes spark {
+      0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+      50% { filter: drop-shadow(0 0 10px #f7e7b4); }
+    }
+    .orb {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+      filter: blur(2px); opacity: .35;
+      animation: drift 7s ease-in-out infinite;
+    }
+    .fly {
+      position: fixed; font-size: 26px; pointer-events: none; z-index: 3;
+      animation: drift 5s ease-in-out infinite;
+    }
+    header h1 {
+      display: inline-block;
+      animation: wave 2.4s ease-in-out infinite;
+    }
+    .shapes .c { animation: drift 3s ease-in-out infinite; }
+    .shapes .t { animation: wave 1.6s ease-in-out infinite; }
+    .shapes .sq { animation: bounce-sq 1.8s ease-in-out infinite; }
+    .intro.in-view { animation: gold-pulse 2.4s ease-in-out 2; }
+    .pyramid.in-view .band { animation: spark 2s ease-in-out infinite; }
+    .in-view table tbody tr { animation: row-in .55s ease backwards; }
+    .in-view table tbody tr:nth-child(1) { animation-delay: .05s; }
+    .in-view table tbody tr:nth-child(2) { animation-delay: .12s; }
+    .in-view table tbody tr:nth-child(3) { animation-delay: .19s; }
+    .in-view table tbody tr:nth-child(4) { animation-delay: .26s; }
+    .in-view table tbody tr:nth-child(5) { animation-delay: .33s; }
+    .in-view table tbody tr:nth-child(6) { animation-delay: .4s; }
+    .spot {
+      position: fixed; width: 220px; height: 220px; border-radius: 50%;
+      pointer-events: none; z-index: 0;
+      background: radial-gradient(circle, rgba(201,162,39,.28), transparent 70%);
+      transform: translate(-50%, -50%);
+    }
+    .top-btn {
+      position: fixed; left: 16px; bottom: 16px; z-index: 80;
+      border: 0; border-radius: 50%; width: 50px; height: 50px;
+      background: #c9a227; color: #1e3d2f; font-size: 22px; font-weight: 800;
+      cursor: pointer; animation: wave 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="spot" id="spot"></div>
+  <div class="orb" style="width:140px;height:140px;background:#2f5d46;top:18%;left:6%;"></div>
+  <div class="orb" style="width:90px;height:90px;background:#c9a227;top:70%;left:88%;animation-delay:1s;"></div>
+  <span class="fly" style="top:15%;left:8%;">🥗</span>
+  <span class="fly" style="top:35%;left:91%;animation-delay:.7s;">🧀</span>
+  <span class="fly" style="top:62%;left:5%;animation-delay:1.3s;">🐟</span>
+  <span class="fly" style="top:80%;left:90%;animation-delay:.4s;">🍊</span>
+  <button class="top-btn" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <header id="hero">
+    <small>المشروع النهائي — الطالبة لمار</small>
+    <!-- عنوان الصفحة الرئيسية -->
+    <h1>الهرم الغذائي: دليل التلميذ الذكي</h1>
+    <p>نتعلّم كيف نملأ طبقنا كل يوم كما في دروس الصحة المدرسية في الأردن</p>
+  </header>
+
+  <nav id="nav">
+    <a href="#idea">الفكرة</a>
+    <a href="#pyramid">الهرم</a>
+    <a href="#table">الحصص</a>
+    <a href="#tips">نصائح</a>
+    <a href="#watch">فيديو وصوت</a>
+    <a href="mayar.html">صفحة ميار</a>
+  </nav>
+
+  <div class="page">
+    <div class="shapes" aria-hidden="true">
+      <span class="c"></span><span class="t"></span><span class="sq"></span>
+      <span class="c"></span><span class="t"></span>
+    </div>
+
+    <section class="intro reveal" id="idea">
+      <h2>ماذا يعني الهرم الغذائي؟</h2>
+      <p>
+        الهرم الغذائي <strong>خريطة صغيرة</strong> تعلّمنا ترتيب الطعام:
+        الأكثر في الأسفل لأنه يعطينا طاقة كل يوم، والأقل في الأعلى لأن الجسم يحتاجه بكميات يسيرة.
+        هذا الترتيب نفسه الذي ندرسه في حصص <u>العلوم</u> و<u>التربية المهنية</u>.
+      </p>
+      <img src="images/pyramid-color.jpg" alt="هرم غذائي ملوّن بطبقات هندسية" class="media" style="border-radius:16px; max-height:420px; object-fit:cover;">
+      <p>اضغط طبقات الهرم في الأسفل لتقرأ شرح كل مجموعة.</p>
+    </section>
+
+    <h2 id="pyramid" class="reveal" style="margin:26px 0 10px;">اضغط طبقة من الهرم</h2>
+    <div class="pyramid">
+      <!-- أزرار الطبقات: شكل هرمي بالـ CSS clip-path -->
+      <button class="band" type="button" onclick="showPanel('p4')">دهون وسكريات</button>
+      <button class="band" type="button" onclick="showPanel('p3')">لحوم · بقول · حليب</button>
+      <button class="band" type="button" onclick="showPanel('p2')">خضراوات وفواكه</button>
+      <button class="band" type="button" onclick="showPanel('p1')">حبوب ونشويات</button>
+    </div>
+
+    <div id="p1" class="panel show">
+      <h3>قاعدة الهرم: الحبوب والنشويات</h3>
+      <img src="images/grains.jpg" alt="مجموعة الحبوب">
+      <p>الخبز، الأرز، المعكرونة، والبطاطا <em>مصدر الطاقة</em>. نأكل منها في الإفطار والغداء والعشاء، ونفضّل الأنواع المصنوعة من القمح الكامل.</p>
+    </div>
+    <div id="p2" class="panel">
+      <h3>الوسط: خضراوات وفواكه</h3>
+      <img src="images/fruits-veg.jpg" alt="مجموعة الخضراوات والفواكه">
+      <p>هذه الطبقة تحمي الجسم. حاول أن تأكل <b>خمس حصص</b> يوميًا: تفاحة، حبة موز، طبق سلطة، كوب حليب مع فراولة...</p>
+    </div>
+    <div id="p3" class="panel">
+      <h3>البروتينات والحليب</h3>
+      <img src="images/proteins.jpg" alt="مجموعة البروتينات">
+      <p>اللحم والسمك والبيض والعدس والحليب تبني العضلات والعظام. الحليب مهم لكالسيوم الأسنان.</p>
+    </div>
+    <div id="p4" class="panel">
+      <h3>القمة الضيقة: دهون وحلويات</h3>
+      <p>الزيت والزبدة والحلويات والشيبس ليست ممنوعة تمامًا، لكن مكانها <u>صغير جدًا</u> في الهرم. نختار زيت الزيتون، ونترك الحلويات للمناسبات.</p>
+    </div>
+
+    <section id="table" class="reveal">
+      <h2>جدول الحصص اليومية التقريبية للتلميذ</h2>
+      <table>
+        <tr><th>المجموعة</th><th>أمثلة من بيئتنا</th><th>كم نأكل؟</th></tr>
+        <tr><td>الحبوب والنشويات</td><td>خبز عربي، أرز، برغل</td><td>أكثر من باقي المجموعات</td></tr>
+        <tr><td>الخضراوات</td><td>بندورة، خيار، خس، زهرة</td><td>كل يوم بعدة ألوان</td></tr>
+        <tr><td>الفواكه</td><td>تفاح، موز، حمضيات، عنب</td><td>حصتان أو أكثر</td></tr>
+        <tr><td>الحليب ومشتقاته</td><td>لبن، لبنة، جبنة بيضاء</td><td>كوبان تقريبًا</td></tr>
+        <tr><td>اللحوم والبقول</td><td>دجاج، سمك، حمص، عدس</td><td>باعتدال</td></tr>
+        <tr><td>الدهون والسكريات</td><td>زيت، حلويات</td><td>أقل كمية</td></tr>
+      </table>
+    </section>
+
+    <div class="two" id="tips">
+      <div class="box reveal left">
+        <h3>أفعل</h3>
+        <ol>
+          <li>أشرب الماء على مدار اليوم.</li>
+          <li>أتناول الفطور قبل المدرسة.</li>
+          <li>ألعب وأتحرك ساعة كل يوم.</li>
+        </ol>
+      </div>
+      <div class="box alt reveal right">
+        <h3>أتجنّب</h3>
+        <ul>
+          <li>استبدال الوجبات بالشيبس والعصير المعلّب.</li>
+          <li>السهر مع الأكل أمام الشاشات.</li>
+          <li>ترك الخضراوات في الطبق.</li>
+        </ul>
+      </div>
+    </div>
+
+    <img src="images/balanced-plate.jpg" alt="طبق الغذاء المتوازن" class="media reveal" style="border-radius:16px; max-height:320px; object-fit:cover;">
+
+    <section id="watch" class="reveal">
+      <h2>صوت وفيديو</h2>
+      <!-- مقطع صوتي خاص بهذه الصفحة -->
+      <p>اضغط تشغيل لتسمع تلخيص لمار:</p>
+      <audio class="media" controls>
+        <source src="media/pyramid-voice.wav" type="audio/wav">
+        متصفحك لا يدعم الصوت.
+      </audio>
+      <!-- فيديو مختلف قليلًا: شرح العناصر الغذائية للأطفال -->
+      <p>فيديو عن الغذاء الصحي والعناصر الغذائية:</p>
+      <!-- فيديو محلي داخل مجلد media -->
+      <video class="media" controls>
+        <source src="media/food-pyramid.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+    </section>
+
+    <p>
+      <!-- ارتباط لصفحة داخل الموقع + مواقع موثوقة -->
+      <a class="btn" href="mayar.html">انتقل إلى صفحة ميار</a>
+      <a class="btn" href="https://www.unicef.org/ar" target="_blank" rel="noopener">يونيسف — صحة الطفل</a>
+      <a class="btn" href="https://www.who.int/ar/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">نظام غذائي صحي (منظمة الصحة)</a>
+    </p>
+
+    <footer>صفحة لمار — مشروع HTML مدرسي عن الهرم الغذائي</footer>
+  </div>
+
+  <script>
+    /* إظهار لوحة واحدة عند الضغط على طبقة الهرم */
+    function showPanel(id) {
+      var panels = document.querySelectorAll(".panel");
+      for (var i = 0; i < panels.length; i++) {
+        panels[i].classList.remove("show");
+      }
+      document.getElementById(id).classList.add("show");
+    }
+
+    var progress = document.getElementById("progress");
+    var hero = document.getElementById("hero");
+    var nav = document.getElementById("nav");
+
+    window.addEventListener("scroll", function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? (window.scrollY / max) * 100 : 0;
+      progress.style.width = p + "%";
+      hero.classList.toggle("compact", window.scrollY > 80);
+      nav.classList.toggle("stuck", window.scrollY > 120);
+      hero.style.transform = "translateY(" + (window.scrollY * 0.12) + "px)";
+      document.querySelectorAll(".fly").forEach(function (el, i) {
+        el.style.transform = "translateY(" + (Math.sin((window.scrollY + i * 40) / 70) * 24) + "px) rotate(" + (window.scrollY / 8 + i * 20) + "deg)";
+      });
+    });
+
+    var spot = document.getElementById("spot");
+    document.addEventListener("mousemove", function (e) {
+      spot.style.left = e.clientX + "px";
+      spot.style.top = e.clientY + "px";
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) e.target.classList.add("in-view");
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll(".reveal, .pyramid").forEach(function (el) {
+      io.observe(el);
+    });
+  </script>
+</body>
+</html>
