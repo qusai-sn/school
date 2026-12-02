@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- الصفحة الرئيسية للموقع — تربط صفحتي ميار ولمار -->
+<html lang="ar" dir="rtl">
+<head>
+  <title>المشروع النهائي | الهرم الغذائي</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: "Cairo", Tahoma, sans-serif;
+      background: linear-gradient(160deg, #14345a 0%, #1aa38a 55%, #f4ead4 100%);
+      color: #1d1d1d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 14px;
+    }
+    .box {
+      width: min(820px, 100%);
+      background: rgba(255,255,255,.94);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,.22);
+      border: 4px solid #c9a44a;
+    }
+    .ribbon {
+      display: inline-block;
+      background: #14345a;
+      color: #f2d38a;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 38px; color: #14345a; margin-bottom: 8px; }
+    p { color: #444; margin-bottom: 26px; line-height: 1.8; }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 18px;
+      padding: 28px 16px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    a.card:hover { transform: translateY(-8px); }
+    .mayar { background: #d8dde3; box-shadow: -8px 8px 0 #1aa38a; }
+    .lamar { background: #fff8e8; box-shadow: -8px 8px 0 #c9a227; }
+    a.card h2 { margin-bottom: 6px; }
+    .mayar h2 { color: #14345a; }
+    .lamar h2 { color: #1e3d2f; }
+    footer { margin-top: 22px; color: #666; font-size: 14px; }
+    @media (max-width: 640px) {
+      .cards { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="ribbon">المشروع النهائي — HTML</div>
+    <h1>شرح الهرم الغذائي</h1>
+    <p>موقع مدرسي بالعربية عن الهرم الغذائي والغذاء المتوازن.<br>اختاري صفحة الطالبة:</p>
+    <div class="cards">
+      <a class="card mayar" href="mayar.html">
+        <h2>صفحة ميار</h2>
+        <p>بطاقات وشرح طبقات الهرم مع صور وصوت وفيديو</p>
+      </a>
+      <a class="card lamar" href="lamar.html">
+        <h2>صفحة لمار</h2>
+        <p>هرم تفاعلي وجدول الحصص مع صور وصوت وفيديو</p>
+      </a>
+    </div>
+    <footer>علوم / تربية مهنية — مدارس الأردن</footer>
+  </main>
+</body>
+</html>
